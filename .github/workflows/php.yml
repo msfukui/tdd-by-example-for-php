@@ -3,14 +3,17 @@ name: UnitTest
 on:
   push:
     branches: [ main ]
-    paths_ignore:
+    paths-ignore:
       - README.md
       - .gitignore
   pull_request:
     branches: [ main ]
-    paths_ignore:
+    paths-ignore:
       - README.md
       - .gitignore
+
+permissions:
+  contents: read
 
 jobs:
 
@@ -18,10 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
 
     - name: Set up PHP
-      uses: shivammathur/setup-php@v2
+      uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
       with:
         php-version: '8.2'
         extensions: none, mbstring, dom, tokenizer, xml, xmlwriter, simplexml
